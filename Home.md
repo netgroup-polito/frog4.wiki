@@ -13,7 +13,7 @@ An overview of the architecture, with a possible usage example, is shown in the 
 
 ## Main FROG components
 
-The FROG is made by different components, which are developed independently. Therefore this repository provides a single point of entry for all the available components, which are available here as GIT submodules.
+The FROG is made by different components, which are developed independently. Therefore this repository provides a single point of entry for all of them, which are available here as GIT submodules.
 
 Particularly, the FROG includes the following components:
   * [FROG orchestrator] (http://github.com/netgroup-polito/frog4-orchestrator/): overarching orchestrator, which controls different infrastructure domains.
@@ -25,4 +25,4 @@ In addition, the [Universal Node] (http://github.com/netgroup-polito/un-orchestr
 
 The FROG architecture relies on an intermediate message bus to interconnect the different components.
 This solution provides a clear advantage when the recipient of the information published is not known such as in the bootstrapping process, or when different components (e.g., service layer and orchestrator) need to know the same information coming from the infrastructure domains to perform their job.
-All FROG components expose also a REST API to play with, whose description is available (after installing the selected component) at the URL `{component_address}:{component_port}/apidocs/index.html`.
+All FROG components expose also a REST API to play with, whose description is available (after installing the selected component) at the URL `http://{component_address}:{component_port}/apidocs/index.html`.
