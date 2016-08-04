@@ -1,12 +1,12 @@
 ## Contents:
-1. Getting the code
+- [Getting the code](#getting-the-code)
   - [Message bus](#message-bus)
   - [Template repository](#template-repository)
   - [FROG4 components](#frog4-components)
-2. Running
+- [Running](#running)
 
-## Getting the code:
-
+## Getting the code
+The FROG4 architecture needs several components to be installed and configured.
 
 ### Message bus
 The message bus used in the FROG4 architecture is the [DoubleDecker](https://github.com/Acreo/DoubleDecker) software.
