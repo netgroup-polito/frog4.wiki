@@ -32,9 +32,9 @@ and follow the instructions.
 Generate the keys with the ddkeys.py command giving an empty list of customers and the utility will create the keys used by the broker (broker-keys.json) and by all FROG4 components (frog4-orchestrator and all domain orchestrators). You can use the public-keys.json file for all of them.
 
 ### Template repository
-The [VNF-Repository](https://github.com/netgroup-polito/VNF-repository) can be used by all FROG4 components in order to retrieve the templates of VNFs that you want to instantiate.
+The [VNF-Repository](https://github.com/netgroup-polito/VNF-repository) can be used by all FROG4 components to retrieve the templates of VNFs that you want to instantiate.
 
-Follow the instructions provided in the repository to install this module. You can browse the [sample-templates](https://github.com/netgroup-polito/VNF-repository/tree/master/sample-templates) folder in order to see some examples.
+Follow the instructions provided in the repository to install this module. You can browse the [sample-templates](https://github.com/netgroup-polito/VNF-repository/tree/master/sample-templates) folder to see some examples.
 
 ### FROG4 components
 Now you have installed all the additional modules needed to properly run the FROG4 architecture. It's time to install the frog4-orchestrator and at least a domain orchestrator. For this, please refer to the specific module README_INSTALL file skipping the DoubleDecker section if you have followed the [message bus section](#message-bus) in this page. 
