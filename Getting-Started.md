@@ -1,7 +1,12 @@
 ## Contents:
-- [Message bus](#message-bus)
-- [Template repository](#template-repository)
-- [FROG4 components](#frog4-components)
+1. Getting the code
+  - [Message bus](#message-bus)
+  - [Template repository](#template-repository)
+  - [FROG4 components](#frog4-components)
+2. Running
+
+## Getting the code:
+
 
 ### Message bus
 The message bus used in the FROG4 architecture is the [DoubleDecker](https://github.com/Acreo/DoubleDecker) software.
@@ -37,10 +42,27 @@ The [VNF-Repository](https://github.com/netgroup-polito/VNF-repository) can be u
 Follow the instructions provided in the repository to install this module. You can browse the [sample-templates](https://github.com/netgroup-polito/VNF-repository/tree/master/sample-templates) folder to see some examples.
 
 ### FROG4 components
-Now you have installed all the additional modules needed to properly run the FROG4 architecture. It's time to install the frog4-orchestrator and at least a domain orchestrator. For this, please refer to the specific module README_INSTALL file skipping the DoubleDecker section if you have followed the [message bus section](#message-bus) in this page. 
+Now you have installed all the additional modules needed to properly run the FROG4 architecture. It's time to install the frog4-orchestrator and at least a domain orchestrator. For this, please refer to the specific README_INSTALL file skipping the DoubleDecker section if you have followed the [message bus section](#message-bus) in this page. Before launching each component follow the next sections to tune-up the whole system.
 - Global orchestrator: [README_INSTALL](https://github.com/netgroup-polito/frog4-orchestrator/blob/master/README_INSTALL.md)
 - OpenFlow domain orchestrator: [README_INSTALL](https://github.com/netgroup-polito/frog4-openflow-do/blob/master/readme-install.md)
 - OpenStack domain orchestrator: [README_INSTALL](https://github.com/netgroup-polito/frog4-openstack-do/blob/master/README_INSTALL.md)
+
+#### Users
+Each orchestrator has its own database and in the repositories there are SQL dumps that include some example users. In this way it is easy to add your own users, paying attention that the same credentials (username, password, tenant) must be present in each database. This is necessary because the global orchestrator forwards the credentials that arrive on its northbound API to the underlying domain orchestrators.
+
+#### Domain description
+Each domain orchestrator maintains and publishes a description of its resources. The description includes the nodes/interfaces of each domain that may be used to reach other domains, including the supported technologies (e.g, GRE tunnels, VLAN). When a domain orchestrator sends the description to the message bus for the first time the global orchestrator becomes aware of such domain and learns how to contact it. Resources descriptions examples can be found in the config directory of each domain orchestrator repository. It is important to set the domain orchestrator IP and port in the *management-address* field, to choose a domain name in the *name* field and to describe each interface. These information will be used by the global orchestrator to eventually split and deploy over multiple domains an incoming service graph.
+
+## Running
+- First of all you have to launch the message broker:
+   - Change the parameters according to your needs.
+
+            $ ddbroker -k broker-keys.json -r tcp://127.0.0.1:5555 -s 0/0/0
+- Launch the global orchestrator: [How to run](https://github.com/netgroup-polito/frog4-orchestrator/blob/master/README_INSTALL.md#run-the-orchestrator)
+- Launch the domain orchestrator(s) following the appropriate section in the respective README_INSTALL file.
+
+
+
 
 
 
