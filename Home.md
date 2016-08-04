@@ -21,7 +21,7 @@ Particularly, the FROG includes the following components:
   * [FROG OpenFlow Domain Orchestrator] (http://github.com/netgroup-polito/frog4-openflow-do/): domain orchestrator, it can control a pure OpenFlow domain (either using ONOS or OpenDayLight).
   * [FROG User-Defined Service Functions (Service Layer)] (http://github.com/netgroup-polito/frog4-service-layer/): one of the possible service layer. This component deploys an _authentication graph_, forcing all the user devices (e.g., laptops) to be redirected to a captive portal to authenticate the user itself. When this happens, this component asks the orchestrator to deploy a user-specific graph and redirects all the user traffic to it.
 
-In addition, the [Universal Node] (http://github.com/netgroup-polito/un-orchestrator) is compatible with the FROG orchestrator as well, hence you can use that component to setup one (or more) compute nodes that are controlled by the orchestrator.
+In addition, the FROG orchestrator is compatible with the [Universal Node] (http://github.com/netgroup-polito/un-orchestrator) as well, hence you can use that component to bring one (or more) compute nodes, such as home gateways, as part of the controlled infrastructure.
 
 The FROG architecture relies on an intermediate message bus to interconnect the different components.
 This solution provides a clear advantage when the recipient of the information published is not known such as in the bootstrapping process, or when different components (e.g., service layer and orchestrator) need to know the same information coming from the infrastructure domains to perform their job.
