@@ -1,2 +1,3 @@
 - Home
+  - History
 - Getting Started
