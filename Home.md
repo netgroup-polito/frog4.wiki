@@ -2,8 +2,6 @@
 
 ## The FROG v.4
 
-# The FROG (v.4)
-
 The FROG is a NFV/cloud service orchestrator that supports multiple heterogeneous domains.
 
 The FROG is made of several components.
