@@ -288,7 +288,7 @@ Now you can verify the connectivity between the 3 VNFs deployed in the previous 
 - user1: 192.168.12.100
 - user2: 192.168.12.101
 
-As you can see, the structure of the 3 graphs is the same. In fact, each graph deploys a VNF and connects it to an internal endpoint that is shared among the 3 graphs because the internal group is the same `(internal group = 1)'. As a result the 3 VNFs are are connected to a virtual switch and, so, they can reach each other.
+As you can see, the structure of the 3 graphs is the same. In fact, each graph deploys a VNF and connects it to an internal endpoint that is shared among the 3 graphs because the internal group is the same `(internal group = 1)`. As a result the 3 VNFs are connected to a virtual switch and, so, they can reach each other.
 
 
 
