@@ -111,7 +111,6 @@ TODO PICTURE
     "end-points": [
       {
         "type": "internal",
-        "name": "INGRESS",
         "internal": {
           "internal-group": "1",
           "node-id": "130.192.225.122"
