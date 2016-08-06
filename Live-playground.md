@@ -80,12 +80,12 @@ TODO PICTURE
   }
 }
 ```
-This NF-FG presents the two VNFs with a single port (`inout:0`) and there are two flowrules that send the traffic coming the port of the VNF `00000001` to the port of the VNF `00000002` and vice versa. The VNFs deployed are `cirros_nodhcp`. CirrOS is a minimal Linux distribution that was designed for use as a test image on clouds such as OpenStack Compute.
+This NF-FG presents the two VNFs with a single port (`inout:0`) and there are two flowrules that send the traffic coming from the port of the VNF `00000001` to the port of the VNF `00000002` and vice versa. The VNFs deployed are `cirros_nodhcp`. CirrOS is a minimal Linux distribution that was designed for use as a test image on clouds such as OpenStack Compute.
 
-To see this graph deployed you can login to the OpenStack dashboard with the above-mentioned credentials, and go to the Compute -> Instances page. The instances names are `{VNF_ID}:{VNF_name}`, so they are `00000001-vnf1` and `00000002-vnf2`. In a CirrOS image, the login account is `cirros` and the password is `cubswin:)`. Please note that both instances do not have the DHCP enabled, so a manual IP address has been configured in both of them. We assigned `10.1.1.1` to `00000001-vnf1` and `10.1.1.2` to `00000002-vnf2` and you can verify the connectivity.
+To see this graph deployed you can login to the OpenStack dashboard with the above-mentioned credentials, and go to the Compute -> Instances page. The instances names are `{VNF_ID}:{VNF_name}`, so they are `00000001-vnf1` and `00000002-vnf2`. In a CirrOS image, the login account is `cirros` and the password is `cubswin:)`. Please note that both instances do not have the DHCP enabled, so a manual IP address has been configured in both of them. We assigned `10.1.1.1` to `00000001-vnf1` and `10.1.1.2` to `00000002-vnf2` and you can verify the connectivity from the dashboard.
 
 # A second example
-In this example we introduce the endpoints that were not present in the previous graph. The endpoints, in this case, are used to cascade multiple graphs. The service we want to instantiate is a DHCP server and two clients that get an IP address from it. This is done with 3 graphs, the first graph will deploy the DHCP server and an internal endpoint to which the two clients will be then connected. The second graph will deploy the first client connected to the DHCP, and the third one the second client. At the end the users have a valid IP address and they can ping each other because the internal endpoint is modelled as a virtual switch.
+In this example we introduce the endpoints that were not present in the previous graph. The endpoints, in this case, are used to cascade multiple graphs. The service we want to instantiate is a DHCP server and two users that get an IP address from it. This is done with 3 graphs, the first graph will deploy the DHCP server and an internal endpoint to which the two users will be then connected. The second graph will deploy the first user connected to the DHCP, and the third one does the same with the second user. At the end the users have a valid IP address and they can ping each other because the internal endpoint is modelled as a virtual switch.
 
 TODO PICTURE
 
@@ -135,11 +135,11 @@ TODO PICTURE
         },
         {
           "match": {
-            "port_in": "vnf:00000001:inout:0"
+            "port_in": "vnf:00000003:inout:0"
           },
           "actions": [
             {
-              "output_to_port": "endpoint:00000003"
+              "output_to_port": "endpoint:00000001"
             }
           ],
           "priority": 10,
@@ -150,8 +150,11 @@ TODO PICTURE
   }
 }
 ```
+There is the DHCP VNF, the internal endpoint and two flowrules that deliver the traffic from the DHCP port and the endpoint and vice versa. It is worth pointing out the internal endpoint parameter `internal-group`: that value will be the same also in the following graphs because the graphs connection mechanism relies on it. The DHCP server is called `00000003-dhcp` in the OpenStack dashboard. Its credentials are frog/frog. From the console you can see that the IP address of the `eth0` interface is `192.168.12.1`. The DHCP server assigns IP addresses in the range 192.168.12.100-192.168.12.200.
 
-sadasd
+TODO PICTURE
+
+## Step 2: User1 and internal endpoint
 
 ```json
 {
@@ -212,7 +215,12 @@ sadasd
 }
 ```
 
-asdasda
+There is the user1 VNF, the internal endpoint and two flowrules that deliver the traffic from the VNF port and the endpoint and vice versa. The user1 VNF is called `00000003-user1` in the OpenStack dashboard. It is a `cirros` image and, unlike the `cirros_nodhcp` image of the previous example, it has the DHCP enabled. From the console you can see that the IP address of the `eth0` interface is `192.168.12.100`, the first available IP address given by the DHCP server.
+
+TODO PICTURE
+
+## Step 3: User2 and internal endpoint
+
 
 ```json
 {
@@ -273,6 +281,14 @@ asdasda
 }
 ```
 
+There is the user2 VNF, the internal endpoint and two flowrules that deliver the traffic from the VNF port and the endpoint and vice versa. The user2 VNF is called `00000003-user2` in the OpenStack dashboard. From the console you can see that the IP address of the `eth0` interface is `192.168.12.101`, the second available IP address given by the DHCP server.
+
+Now you can verify the connectivity between the 3 VNFs deployed in the previous steps. Here are shown the IP addresses as a recap:
+- DHCP server: 192.168.12.1
+- user1: 192.168.12.100
+- user2: 192.168.12.101
+
+As you can see, the structure of the 3 graphs is the same. In fact, each graph deploys a VNF and connects it to an internal endpoint that is shared among the 3 graphs because the internal group is the same `(internal group = 1)'. As a result the 3 VNFs are are connected to a virtual switch and, so, they can reach each other.
 
 
 
