@@ -89,7 +89,7 @@ In this example we introduce the endpoints that were not present in the previous
 
 TODO PICTURE
 
-## Step 1: DHCP server and internal endpoint
+## Step 1: DHCP server
 
 ```json
 {
@@ -154,7 +154,7 @@ There is the DHCP VNF, the internal endpoint and two flowrules that deliver the 
 
 TODO PICTURE
 
-## Step 2: User1 and internal endpoint
+## Step 2: User1
 
 ```json
 {
@@ -219,8 +219,7 @@ There is the user1 VNF, the internal endpoint and two flowrules that deliver the
 
 TODO PICTURE
 
-## Step 3: User2 and internal endpoint
-
+## Step 3: User2
 
 ```json
 {
