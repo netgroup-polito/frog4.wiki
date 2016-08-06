@@ -5,4 +5,275 @@ This page provides the information required to use a live playground that has be
 # Playground physical setup
 The physical setup of the playground is the following.
 
-TODO
+TODO PICTURE
+
+This scenario consists of the global orchestrator and a single domain orchestrator (OpenStack) which interacts witch an OpenStack controller. In this case the global and the domain orchestrators are hosted in the same machine along with the other components (VNF-Repository and the message bus). This is only an expediency choice since the FROG architecture is very scalable and components can be potentially distributed on multiple hosts.
+
+They are hosted in the machine with IP address 130.192.225.107 while the OpenStack controller can be reached at IP address 130.192.225.121. You can play with the OpenStack dashboard using demo/demo as credentials [here](http://130.192.225.121:9090/horizon/).
+
+The setup requires both global and domain orchestrators to contact the VNF-Repository in order to get the templates of requested VNFs. To achieve this, they have been configured to use the VNF Repository at URL http://130.192.225.107:8080 in their respective configuration files. Then, templates have been loaded to the VNF-Repository using this command: (ADD templates)
+
+    curl -H "Content-Type: application/json" -X PUT -d @dhcp.json http://130.192.225.107:8080/v1/VNF/dhcp/
+
+where *dhcp.json* is the template file and *dhcp* at the end of the URL is the ID of the template we are loading.
+
+# A first service graph
+Now we are really ready to start playing with the FROGv4 architecture. As a first step we want to deploy a simple graph composed of just two VNFs, connected to each other. 
+
+    VNF1 <-> VNF2
+TODO PICTURE
+```json
+{
+  "forwarding-graph": {
+    "id": "101",
+    "name": "Demo Graph 1",
+    "VNFs": [
+      {
+        "id": "00000001",
+        "name": "vnf1",
+        "vnf_template": "cirros_nodhcp",
+        "ports": [
+          {
+            "id": "inout:0"
+          }
+        ]
+      },
+      {
+        "id": "00000002",
+        "name": "vnf2",
+        "vnf_template": "cirros_nodhcp",
+        "ports": [
+          {
+            "id": "inout:0"
+          }
+        ]
+      }
+    ],
+    "big-switch": {
+      "flow-rules": [
+        {
+          "match": {
+            "port_in": "vnf:00000001:inout:0"
+          },
+          "actions": [
+            {
+              "output_to_port": "vnf:00000002:inout:0"
+            }
+          ],
+          "priority": 10,
+          "id": "1"
+        },
+        {
+          "match": {
+            "port_in": "vnf:00000002:inout:0"
+          },
+          "actions": [
+            {
+              "output_to_port": "vnf:00000001:inout:0"
+            }
+          ],
+          "priority": 10,
+          "id": "2"
+        }
+      ]
+    }
+  }
+}
+```
+This NF-FG presents the two VNFs with a single port (`inout:0`) and there are two flowrules that send the traffic coming the port of the VNF `00000001` to the port of the VNF `00000002` and vice versa. The VNFs deployed are `cirros_nodhcp`. CirrOS is a minimal Linux distribution that was designed for use as a test image on clouds such as OpenStack Compute.
+
+To see this graph deployed you can login to the OpenStack dashboard with the above-mentioned credentials, and go to the Compute -> Instances page. The instances names are `{VNF_ID}:{VNF_name}`, so they are `00000001-vnf1` and `00000002-vnf2`. In a CirrOS image, the login account is `cirros` and the password is `cubswin:)`. Please note that both instances do not have the DHCP enabled, so a manual IP address has been configured in both of them. We assigned `10.1.1.1` to `00000001-vnf1` and `10.1.1.2` to `00000002-vnf2` and you can verify the connectivity.
+
+# A second example
+In this example we introduce the endpoints that were not present in the previous graph. The endpoints, in this case, are used to cascade multiple graphs. The service we want to instantiate is a DHCP server and two clients that get an IP address from it. This is done with 3 graphs, the first graph will deploy the DHCP server and an internal endpoint to which the two clients will be then connected. The second graph will deploy the first client connected to the DHCP, and the third one the second client. At the end the users have a valid IP address and they can ping each other because the internal endpoint is modelled as a virtual switch.
+
+TODO PICTURE
+
+## Step 1: DHCP server and internal endpoint
+
+```json
+{
+  "forwarding-graph": {
+    "id": "102_1",
+    "name": "Demo Graph 2_1",
+    "VNFs": [
+      {
+        "id": "00000003",
+        "name": "dhcp",
+        "vnf_template": "dhcp",
+        "ports": [
+          {
+            "id": "inout:0"
+          }
+        ]
+      }
+    ],
+    "end-points": [
+      {
+        "type": "internal",
+        "name": "INGRESS",
+        "internal": {
+          "internal-group": "1",
+          "node-id": "130.192.225.122"
+        },
+        "id": "00000001"
+      }
+    ],
+    "big-switch": {
+      "flow-rules": [
+        {
+          "match": {
+            "port_in": "endpoint:00000001"
+          },
+          "actions": [
+            {
+              "output_to_port": "vnf:00000003:inout:0"
+            }
+          ],
+          "priority": 10,
+          "id": "1"
+        },
+        {
+          "match": {
+            "port_in": "vnf:00000001:inout:0"
+          },
+          "actions": [
+            {
+              "output_to_port": "endpoint:00000003"
+            }
+          ],
+          "priority": 10,
+          "id": "2"
+        }
+      ]
+    }
+  }
+}
+```
+
+sadasd
+
+```json
+{
+  "forwarding-graph": {
+    "id": "102_2",
+    "name": "Demo Graph 2_2",
+    "VNFs": [
+      {
+        "id": "00000003",
+        "name": "user1",
+        "vnf_template": "cirros",
+        "ports": [
+          {
+            "id": "inout:0"
+          }
+        ]
+      }
+    ],
+    "end-points": [
+      {
+        "type": "internal",
+        "internal": {
+          "internal-group": "1",
+          "node-id": "130.192.225.122"
+        },
+        "id": "00000001"
+      }
+    ],
+    "big-switch": {
+      "flow-rules": [
+        {
+          "match": {
+            "port_in": "endpoint:00000001"
+          },
+          "actions": [
+            {
+              "output_to_port": "vnf:00000003:inout:0"
+            }
+          ],
+          "priority": 10,
+          "id": "1"
+        },
+        {
+          "match": {
+            "port_in": "vnf:00000003:inout:0"
+          },
+          "actions": [
+            {
+              "output_to_port": "endpoint:00000001"
+            }
+          ],
+          "priority": 10,
+          "id": "2"
+        }
+      ]
+    }
+  }
+}
+```
+
+asdasda
+
+```json
+{
+  "forwarding-graph": {
+    "id": "102_3",
+    "name": "Demo Graph 2_3",
+    "VNFs": [
+      {
+        "id": "00000003",
+        "name": "user2",
+        "vnf_template": "cirros",
+        "ports": [
+          {
+            "id": "inout:0"
+          }
+        ]
+      }
+    ],
+    "end-points": [
+      {
+        "type": "internal",
+        "internal": {
+          "internal-group": "1",
+          "node-id": "130.192.225.122"
+        },
+        "id": "00000001"
+      }
+    ],
+    "big-switch": {
+      "flow-rules": [
+        {
+          "match": {
+            "port_in": "endpoint:00000001"
+          },
+          "actions": [
+            {
+              "output_to_port": "vnf:00000003:inout:0"
+            }
+          ],
+          "priority": 10,
+          "id": "1"
+        },
+        {
+          "match": {
+            "port_in": "vnf:00000003:inout:0"
+          },
+          "actions": [
+            {
+              "output_to_port": "endpoint:00000001"
+            }
+          ],
+          "priority": 10,
+          "id": "2"
+        }
+      ]
+    }
+  }
+}
+```
+
+
+
+
+
