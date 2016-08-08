@@ -151,7 +151,10 @@ In this example we introduce the endpoints that were not present in the previous
 ```
 There is the DHCP VNF, the internal endpoint and two flowrules that deliver the traffic from the DHCP port and the endpoint and vice versa. It is worth pointing out the internal endpoint parameter `internal-group`: that value will be the same also in the following graphs because the graphs connection mechanism relies on it. The DHCP server is called `00000003-dhcp` in the OpenStack dashboard. Its credentials are frog/frog. From the console you can see that the IP address of the `eth0` interface is `192.168.12.1`. The DHCP server assigns IP addresses in the range 192.168.12.100-192.168.12.200.
 
-TODO PICTURE
+This graph can be represented by the following picture:
+
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/ex_2_1.png)
+
 
 ## Step 2: User1
 
@@ -216,7 +219,9 @@ TODO PICTURE
 
 There is the user1 VNF, the internal endpoint and two flowrules that deliver the traffic from the VNF port and the endpoint and vice versa. The user1 VNF is called `00000003-user1` in the OpenStack dashboard. It is a `cirros` image and, unlike the `cirros_nodhcp` image of the previous example, it has the DHCP enabled. From the console you can see that the IP address of the `eth0` interface is `192.168.12.100`, the first available IP address given by the DHCP server.
 
-TODO PICTURE
+At this stage, the graph currently deployed is the following: 
+
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/ex_2_2.png)
 
 ## Step 3: User2
 
@@ -280,6 +285,11 @@ TODO PICTURE
 ```
 
 There is the user2 VNF, the internal endpoint and two flowrules that deliver the traffic from the VNF port and the endpoint and vice versa. The user2 VNF is called `00000003-user2` in the OpenStack dashboard. From the console you can see that the IP address of the `eth0` interface is `192.168.12.101`, the second available IP address given by the DHCP server.
+
+With this graph we have reached the final structure of the example:
+
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/ex_2_3.png)
+
 
 Now you can verify the connectivity between the 3 VNFs deployed in the previous steps. Here are shown the IP addresses as a recap:
 - DHCP server: 192.168.12.1
