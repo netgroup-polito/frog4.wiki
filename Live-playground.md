@@ -9,7 +9,7 @@ TODO PICTURE
 
 This scenario consists of the global orchestrator and a single domain orchestrator (OpenStack) which interacts witch an OpenStack controller. In this case the global and the domain orchestrators are hosted in the same machine along with the other components (VNF-Repository and the message bus). This is only an expediency choice since the FROG architecture is very scalable and components can be potentially distributed on multiple hosts.
 
-They are hosted in the machine with IP address 130.192.225.107 while the OpenStack controller can be reached at IP address 130.192.225.121. You can play with the OpenStack dashboard using demo/demo as credentials [here](http://130.192.225.121:9090/horizon/).
+They are hosted in the machine with IP address 130.192.225.107 while the OpenStack controller can be reached at IP address 130.192.225.121; the compune node used is at 130.192.225.122. You can play with the OpenStack dashboard using demo/demo as credentials [here](http://130.192.225.121:9090/horizon/).
 
 The setup requires both global and domain orchestrators to contact the VNF-Repository in order to get the templates of requested VNFs. To achieve this, they have been configured to use the VNF Repository at URL http://130.192.225.107:8080 in their respective configuration files. Then, templates have been loaded to the VNF-Repository using this command: (ADD templates)
 
@@ -20,8 +20,8 @@ where *dhcp.json* is the template file and *dhcp* at the end of the URL is the I
 # Example 1
 Now we are really ready to start playing with the FROGv4 architecture. As a first step we want to deploy a simple graph composed of just two VNFs, connected to each other. 
 
-    VNF1 <-> VNF2
-TODO PICTURE
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/ex_1.PNG)
+
 ```json
 {
   "forwarding-graph": {
@@ -80,14 +80,14 @@ TODO PICTURE
   }
 }
 ```
-This NF-FG presents the two VNFs with a single port (`inout:0`) and there are two flowrules that send the traffic coming from the port of the VNF `00000001` to the port of the VNF `00000002` and vice versa. The VNFs deployed are `cirros_nodhcp`. CirrOS is a minimal Linux distribution that was designed for use as a test image on clouds such as OpenStack Compute.
+This NF-FG presents the two VNFs with a single port (`inout:0`) and there are two flowrules that send the traffic coming from the port of the VNF `00000001` to the port of the VNF `00000002` and vice versa. The VNFs deployed are `cirros_nodhcp`. CirrOS is a minimal Linux distribution designed for use as a test image on clouds such as OpenStack Compute.
 
 To see this graph deployed you can login to the OpenStack dashboard with the above-mentioned credentials, and go to the Compute -> Instances page. The instances names are `{VNF_ID}:{VNF_name}`, so they are `00000001-vnf1` and `00000002-vnf2`. In a CirrOS image, the login account is `cirros` and the password is `cubswin:)`. Please note that both instances do not have the DHCP enabled, so a manual IP address has been configured in both of them. We assigned `10.1.1.1` to `00000001-vnf1` and `10.1.1.2` to `00000002-vnf2` and you can verify the connectivity from the dashboard.
 
 # Example 2
 In this example we introduce the endpoints that were not present in the previous graph. The endpoints, in this case, are used to cascade multiple graphs. The service we want to instantiate is a DHCP server and two users that get an IP address from it. This is done with 3 graphs, the first graph will deploy the DHCP server and an internal endpoint to which the two users will be then connected. The second graph will deploy the first user connected to the DHCP, and the third one does the same with the second user. At the end the users have a valid IP address and they can ping each other because the internal endpoint is modelled as a virtual switch.
 
-TODO PICTURE
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/ex_2.png)
 
 ## Step 1: DHCP server
 
