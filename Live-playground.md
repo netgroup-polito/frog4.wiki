@@ -5,13 +5,13 @@ This page provides the information required to use a live playground that has be
 # Playground physical setup
 The physical setup of the playground is the following.
 
-TODO PICTURE
+![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/physical_setup.png)
 
 This scenario consists of the global orchestrator and a single domain orchestrator (OpenStack) which interacts witch an OpenStack controller. In this case the global and the domain orchestrators are hosted in the same machine along with the other components (VNF-Repository and the message bus). This is only an expediency choice since the FROG architecture is very scalable and components can be potentially distributed on multiple hosts.
 
-They are hosted in the machine with IP address 130.192.225.107 while the OpenStack controller can be reached at IP address 130.192.225.121; the compune node used is at 130.192.225.122. You can play with the OpenStack dashboard using demo/demo as credentials [here](http://130.192.225.121:9090/horizon/).
+They are hosted in the machine with IP address 130.192.225.107 while the OpenStack controller can be reached at IP address 130.192.225.121; the compute node used is at 130.192.225.122. You can play with the OpenStack dashboard using demo/demo as credentials [here](http://130.192.225.121:9090/horizon/).
 
-The setup requires both global and domain orchestrators to contact the VNF-Repository in order to get the templates of requested VNFs. To achieve this, they have been configured to use the VNF Repository at URL http://130.192.225.107:8080 in their respective configuration files. Then, templates have been loaded to the VNF-Repository using this command: (ADD templates)
+The setup requires both global and domain orchestrators to contact the VNF-Repository in order to get the templates of requested VNFs. To achieve this, they have been configured to use the VNF Repository at URL http://130.192.225.107:8080 in their respective configuration files. Then, templates have been loaded to the VNF-Repository using this command: (TODO add templates)
 
     curl -H "Content-Type: application/json" -X PUT -d @dhcp.json http://130.192.225.107:8080/v1/VNF/dhcp/
 
