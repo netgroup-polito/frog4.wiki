@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/frog.jpg)
+![](https://raw.githubusercontent.com/wiki/netgroup-polito/frog4/images/frog.jpg)
 
 ## The FROG v.4
 
@@ -18,9 +18,7 @@ As a last piece of the architecture, a service layer is available as well, hence
 
 An overview of the architecture, with a possible usage example, is shown in the picture below.
 
-![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/frog-overview.png)
-![](images/frog-overview.png)
-![](https://raw.githubusercontent.com/netgroup-polito/frog4.wiki/master/images/frog-overview.png)
+![](https://raw.githubusercontent.com/wiki/netgroup-polito/frog4/images/frog-overview.png)
 
 
 ## Main FROG components
