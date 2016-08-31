@@ -23,6 +23,8 @@ This operation has been done, adapting the previous command, for the [dhcp](http
 
 We are now ready to start playing with the FROG architecture; the following sections present two possible examples, a very simple one to start, and a more complex one later.
 
+**Important warning**: the live playground may have been used by some other users that forgot to delete their graphs. Therefore we strongly suggest to connect to the FROG orchestrator first (using the following URL: [http://130.192.225.107:9000/apidocs/index.html](http://130.192.225.107:9000/apidocs/index.html)) and list the graphs that are currently deployed in the infrastructure. In case you find that the examples below have already been deployed, either (a) delete the existing instances or (b) (better) deploy the above graphs using new graphIDs in order to avoid conflicts.
+
 
 # Example 1
 As a first step we want to deploy a simple graph composed of just two VNFs, connected to each other. 
@@ -328,6 +330,6 @@ The user2 VNF is called `00000003-user2` in the OpenStack dashboard. From the co
 The example is now completed and you can verify the connectivity between the 3 VNFs deployed in the previous steps by entering in the VNF console (through the OpenStack dashboard) and pinging one VNF from another.
 In fact, all the graphs that define an internal endpoint with the same value (in this case `internal group = 1`) are connected to a virtual switch, which guarantees the connectivity between VNFs.
 
-
+**Important warning**: before leaving the playground, remember to connect to the FROG orchestrator and delete your graphs, so that the playground stays clean for other users.
 
 
