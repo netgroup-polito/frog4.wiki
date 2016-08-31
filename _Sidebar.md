@@ -1,4 +1,4 @@
 - [Home](https://github.com/netgroup-polito/frog4/wiki)
-  - [History](history)
+  - [FROG History](Frog History)
 - [Getting Started](Getting-Started)
 - [Live Playground](Live-playground)
