@@ -5,7 +5,7 @@ This page provides an example of use of the FROG live playground available @POLI
 # Physical setup
 The physical setup of the playground is the following.
 
-![](https://raw.githubusercontent.com/netgroup-polito/frog4/master/images/physical_setup.png)
+![](https://raw.githubusercontent.com/wiki/netgroup-polito/frog4/images/physical_setup.png)
 
 This setup includes the global orchestrator and a single domain orchestrator that controls an OpenStack domain.
 All the FROG components are installed on a single server (although the different modules can stay on different servers for scalability purposes) along with the other required components (VNF repository and message bus).
@@ -326,7 +326,7 @@ Similar to the previous step, we have a *user2* VNF, the internal endpoint and t
 The user2 VNF is called `00000003-user2` in the OpenStack dashboard. From the console you can see that the IP address of the `eth0` interface is `192.168.12.101`, the second available IP address given by the DHCP server.
 
 The example is now completed and you can verify the connectivity between the 3 VNFs deployed in the previous steps by entering in the VNF console (through the OpenStack dashboard) and pinging one VNF from another.
-In fact, all the graphs that define an internal endpoint with the same value (in this case `(internal group = 1)`) are connected to a virtual switch; hence they can reach each other.
+In fact, all the graphs that define an internal endpoint with the same value (in this case `internal group = 1`) are connected to a virtual switch, which guarantees the connectivity between VNFs.
 
 
 
