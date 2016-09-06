@@ -11,7 +11,9 @@ This setup includes the global orchestrator and a single domain orchestrator tha
 All the FROG components are installed on a single server (although the different modules can stay on different servers for scalability purposes) along with the other required components (VNF repository and message bus).
 
 The OpenStack domain, instead, makes use of two servers hosting respectively the OpenStack controller and a compute node.
-The OpenStack dashboad is directly accessible at the URL [http://130.192.225.121:9090/horizon/](http://130.192.225.121:9090/horizon/) using *demo*/*demo* as credentials. If the navigation on the dashboard is slow, we recommend the use of Mozilla Firefox. 
+The OpenStack dashboad is directly accessible at the URL [http://130.192.225.121:9090/horizon/](http://130.192.225.121:9090/horizon/) using *demo*/*demo* as credentials. If the navigation on the dashboard is slow, we recommend the use of Mozilla Firefox.
+In addition, the first server hosts also an OpenDayLight Beryllium, which is used to control the network: for instance, OpenStack Neutron relies on this component to create the network setup between VMs. In addition the FROG OpenStack Domain Orchestrator will directly exploit OpenDayLight when an endpoint (e.g., a GRE tunnel toward the external world) has to be created inside the OpenStack domain.
+In case of necessity, the OpenDayLight Beryllium GUI can be reached at [http://130.192.225.121:8181/index.html](http://130.192.225.121:8181/index.html).
 
 The setup requires both global and domain orchestrators to contact the VNF repository in order to get the *templates* of requested VNFs, while VNF *images* must be present in the OpenStack domain (in the Glance service, which is part of the controller).
 To achieve this, they have been configured to use the VNF Repository at URL [http://130.192.225.107:8080](http://130.192.225.107:8080) in their respective configuration files. Then, templates have been loaded to the VNF-Repository using this command:
