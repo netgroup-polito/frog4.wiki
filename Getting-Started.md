@@ -18,7 +18,7 @@ Clone the code and checkout a specific revision because the python version has n
     $ git checkout 93ffede
     $ cd python
 
-Follow the instruction provided in the README or if you have problems try to follow these instructions:
+Follow these instructions to install dependencies:
 
     $ sudo apt-get install build-essential python3-dev python3-setuptools python3-pip libffi-dev
     $ git clone https://github.com/pyca/pynacl
