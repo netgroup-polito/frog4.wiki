@@ -8,7 +8,7 @@
 ## Getting the code
 The FROG4 architecture needs several components to be installed and configured.
 
-### Message bus
+### Message bus (DoubleDecker Broker) 
 The message bus used in the FROG4 architecture is the [DoubleDecker](https://github.com/Acreo/DoubleDecker) software.
 
 Clone the code and checkout a specific revision because the python version has not been tested with most recent versions
@@ -38,10 +38,10 @@ Generate the keys with ddkeys.py (inside the python/build/scripts-3.4 folder) gi
 
 The utility will create the keys used by the broker (broker-keys.json) and by all FROG4 components (frog4-orchestrator and all domain orchestrators). You can use the public-keys.json file for all of them.
 
-### Template repository
-The [VNF-Repository](https://github.com/netgroup-polito/VNF-repository) can be used by all FROG4 components to retrieve the templates of VNFs that you want to instantiate.
+### Datastore repository
+The [Datastore](https://github.com/netgroup-polito/frog4-datastore/) can be used by all FROG4 components to retrieve the templates of VNFs that you want to instantiate.
 
-Follow the instructions provided in the repository to install this module. You can browse the [sample-templates](https://github.com/netgroup-polito/VNF-repository/tree/master/sample-templates) folder to see some examples.
+Follow the instructions provided in the repository to install this module. You can browse the [sample-templates](https://github.com/netgroup-polito/frog4-datastore/tree/master/sample-templates) folder to see some examples.
 
 ### FROG4 components
 Now you have installed all the additional modules needed to properly run the FROG4 architecture. It's time to install the frog4-orchestrator and at least a domain orchestrator. For this, please refer to the specific README_INSTALL file skipping the DoubleDecker section if you have followed the [message bus section](#message-bus) in this page. Before launching each component follow the next sections to tune-up the whole system.
