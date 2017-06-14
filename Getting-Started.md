@@ -32,7 +32,11 @@ Now you have installed the python ddclient module which is imported in all FROG4
 
     $ git checkout master
 
-Generate the keys with the ddkeys.py command giving an empty list of customers and the utility will create the keys used by the broker (broker-keys.json) and by all FROG4 components (frog4-orchestrator and all domain orchestrators). You can use the public-keys.json file for all of them.
+Generate the keys with ddkeys.py (inside the python/build/scripts-3.4 folder) giving an empty list of customers when requested:
+
+    $ sudo python3.4 ddkeys.py
+
+The utility will create the keys used by the broker (broker-keys.json) and by all FROG4 components (frog4-orchestrator and all domain orchestrators). You can use the public-keys.json file for all of them.
 
 ### Template repository
 The [VNF-Repository](https://github.com/netgroup-polito/VNF-repository) can be used by all FROG4 components to retrieve the templates of VNFs that you want to instantiate.
