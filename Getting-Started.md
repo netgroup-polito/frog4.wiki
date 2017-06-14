@@ -32,8 +32,6 @@ Now you have installed the python ddclient module which is imported in all FROG4
 
     $ git checkout master
 
-and follow the instructions.
-
 Generate the keys with the ddkeys.py command giving an empty list of customers and the utility will create the keys used by the broker (broker-keys.json) and by all FROG4 components (frog4-orchestrator and all domain orchestrators). You can use the public-keys.json file for all of them.
 
 ### Template repository
